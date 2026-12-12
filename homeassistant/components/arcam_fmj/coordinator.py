@@ -97,7 +97,8 @@ class ArcamFmjCoordinator(DataUpdateCoordinator[None]):
         ):
             return
 
-        self.async_update_listeners()
+        # The library's State listener may not have stored this packet yet
+        self.hass.loop.call_soon(self.async_update_listeners)
 
     @asynccontextmanager
     async def async_monitor_client(self) -> AsyncGenerator[None]:
